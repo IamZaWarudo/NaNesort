@@ -1,5 +1,4 @@
 lastnight
-DecayFit
 *.root
 #*.tof
 evtfiles
@@ -8,7 +7,7 @@ tofcorr
 tree
 #tof
 \\
-
+hist
 bin
 build
 .DS_Store

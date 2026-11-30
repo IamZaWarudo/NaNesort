@@ -1,0 +1,54 @@
+searchinitPar_Ne_1.C:
+	Decay:	30Ne -> 30Na -> 30Mg -> 30Al
+		     -> 29Na -> 29Mg
+	fitting function:
+		Set A(30Na) and A(29Na) as parameters;
+	Fix:
+		t1/2(30Ne)
+	Open:
+		br(30Ne)
+
+//=======================================================//
+searchinitPar_Ne_2.C:
+	Decay:	30Ne -> 30Na -> 30Mg 
+		     -> 29Na -> 29Mg
+	fitting function:
+		Set A(30Na) and A(29Na) as parameters;
+	Fix:
+		t1/2(30Ne)
+	Open:
+		br(30Ne)
+
+//=======================================================//
+searchinitPar_Ne_3.C:
+	Decay:	30Ne -> 30Na -> 30Mg -> 30Al
+		     -> 29Na -> 29Mg
+	fitting function:
+		Set A(30Ne) as parameters;
+	Fix:
+		br(30Ne)		
+	Open:
+		t1/2(30Ne)
+
+//=======================================================//
+searchinitPar_Ne_4.C:
+	Decay:	30Ne -> 30Na -> 30Mg -> 30Al
+		     -> 29Na -> 29Mg
+	fitting function:(same as "Ne_3")
+		Set A(30Ne) as parameters;
+	Fix:
+		t1/2(30Ne)		
+	Open:
+		br(30Ne)
+		
+//=======================================================//
+searchinitPar_Ne_5.C:
+	Decay:	30Ne -> 30Na -> 30Mg 
+		     -> 29Na -> 29Mg
+	fitting function:
+		Set A(30Ne) as parameters;
+	Fix:
+		t1/2(30Ne)		
+	Open:
+		br(30Ne)
+		

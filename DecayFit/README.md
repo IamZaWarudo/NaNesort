@@ -61,15 +61,16 @@ Paste the entire block at the ROOT prompt, including the outer braces. The curve
     const double p0n = 1.0 - p.at(5) - p.at(7);
     const double start = hpos32.GetXaxis()->GetBinUpEdge(1);
 
-    auto *c = new TCanvas("c32_components_dark", "32Na decay components", 1100, 700);
-    hpos32.SetStats(false);
-    hpos32.SetMinimum(0);
-    hpos32.SetLineColor(kBlack);
-    hpos32.SetLineWidth(2);
-    hpos32.Draw("HIST");
+    auto *c = new GCanvas("c32_components_dark", "32Na decay components", 1100, 700);
+   h32->GetXaxis()->UnZoom();
+   h32->SetStats(false);
+   h32->SetMinimum(0);
+   h32->SetLineColor(kBlack);
+   h32->SetLineWidth(2);
+   h32->Draw("HIST");
 
     auto *leg = new TLegend(0.60, 0.53, 0.88, 0.88);
-    leg->AddEntry(&hpos32, "Data", "l");
+    leg->AddEntry(h32, "Data", "l");
 
     auto add = [&](TF1 *f, const char *label, const char *color, int style) {
         f->SetLineColor(TColor::GetColor(color));
@@ -116,6 +117,55 @@ Paste the entire block at the ROOT prompt, including the outer braces. The curve
     c->Update();
 }
 ```
+
+Residual Plot
+
+{
+    auto plotResidual = [](const TH1D &hist, const std::vector<double> &par,
+                           int firstBin, const char *canvasName, const char *title) {
+        const int lastBin = hist.GetNbinsX();
+        const double xmin = hist.GetXaxis()->GetBinLowEdge(firstBin);
+        const double xmax = hist.GetXaxis()->GetBinUpEdge(lastBin);
+
+        TF1 model("residual_model", MYFit, xmin, xmax, 10);
+        for (int i = 0; i < 10; ++i)
+            model.SetParameter(i, par.at(i));
+
+        auto *residual = new TGraphErrors(lastBin - firstBin + 1);
+        residual->SetTitle(title);
+        residual->SetMarkerStyle(20);
+        residual->SetMarkerSize(0.6);
+
+        double ymax = 1.0;
+        for (int bin = firstBin; bin <= lastBin; ++bin) {
+            const double x = hist.GetBinCenter(bin);
+            const double counts = hist.GetBinContent(bin);
+            const double delta = counts - model.Eval(x);
+            const double error = std::sqrt(counts);
+            const int point = bin - firstBin;
+            residual->SetPoint(point, x, delta);
+            residual->SetPointError(point, 0.0, error);
+            ymax = std::max(ymax, std::abs(delta) + error);
+        }
+
+        auto *canvas = new GCanvas(canvasName, canvasName, 1100, 450);
+        auto *frame = canvas->DrawFrame(xmin, -1.1 * ymax, xmax, 1.1 * ymax);
+        frame->SetTitle(title);
+
+        auto *zero = new TLine(xmin, 0.0, xmax, 0.0);
+        zero->SetLineStyle(2);
+        zero->Draw();
+        residual->Draw("LP X SAME");
+        canvas->Update();
+    };
+
+    // 32Na starts at bin 2, matching the fit.
+    plotResidual(hpos32, fit32.first, 2, "c32_residual",
+                 "^{32}Na residuals;Time after implantation (ms);Data - fit (counts/bin)");
+
+}
+
+
 
 ## ³³Na
 
@@ -169,12 +219,13 @@ Paste the entire block at the ROOT prompt, including the outer braces.
     const double p2n = p.at(8);
     const double p0n = 1.0 - p1n - p2n;
 
-    auto *c = new TCanvas("c33_components_dark", "33Na decay components", 1100, 700);
-    hpos33.SetStats(false);
-    hpos33.SetMinimum(0);
-    hpos33.SetLineColor(kBlack);
-    hpos33.SetLineWidth(2);
-    hpos33.Draw("HIST");
+    auto *c = new GCanvas("c33_components_dark", "33Na decay components", 1100, 700);
+    h33->GetXaxis()->UnZoom();
+    h33->SetStats(false);
+    h33->SetMinimum(0);
+    h33->SetLineColor(kBlack);
+    h33->SetLineWidth(2);
+    h33->Draw("HIST");
 
     auto *leg = new TLegend(0.57, 0.50, 0.88, 0.88);
     leg->AddEntry(&hpos33, "Data", "l");
@@ -226,5 +277,50 @@ Paste the entire block at the ROOT prompt, including the outer braces.
     c->Update();
 }
 ```
+Residual
+
+{
+    auto plotResidual = [](const TH1D &hist, const std::vector<double> &par,
+                           int firstBin, const char *canvasName, const char *title) {
+        const int lastBin = hist.GetNbinsX();
+        const double xmin = hist.GetXaxis()->GetBinLowEdge(firstBin);
+        const double xmax = hist.GetXaxis()->GetBinUpEdge(lastBin);
+
+        TF1 model("residual_model", MYFit, xmin, xmax, 10);
+        for (int i = 0; i < 10; ++i)
+            model.SetParameter(i, par.at(i));
+
+        auto *residual = new TGraphErrors(lastBin - firstBin + 1);
+        residual->SetTitle(title);
+        residual->SetMarkerStyle(20);
+        residual->SetMarkerSize(0.6);
+
+        double ymax = 1.0;
+        for (int bin = firstBin; bin <= lastBin; ++bin) {
+            const double x = hist.GetBinCenter(bin);
+            const double counts = hist.GetBinContent(bin);
+            const double delta = counts - model.Eval(x);
+            const double error = std::sqrt(counts);
+            const int point = bin - firstBin;
+            residual->SetPoint(point, x, delta);
+            residual->SetPointError(point, 0.0, error);
+            ymax = std::max(ymax, std::abs(delta) + error);
+        }
+
+        auto *canvas = new GCanvas(canvasName, canvasName, 1100, 450);
+        auto *frame = canvas->DrawFrame(xmin, -1.1 * ymax, xmax, 1.1 * ymax);
+        frame->SetTitle(title);
+
+        auto *zero = new TLine(xmin, 0.0, xmax, 0.0);
+        zero->SetLineStyle(2);
+        zero->Draw();
+        residual->Draw("LP X SAME");
+        canvas->Update();
+    };
+
+    plotResidual(hpos33, fit33.first, 1, "c33_residual",
+                "^{33}Na residuals;Time after implantation (ms);Data - fit (counts/bin)");
+}
+
 
 In both fits, the arguments `1, -1` keep the original binning and select the full positive-time copy. The drawing blocks use the histogram's actual time axis and the ten fitted or fixed values returned by the chosen macro. The macros can append a fit statistic to the returned vector. If a fitted half-life lands on a bound, report that the fit reached the limit.

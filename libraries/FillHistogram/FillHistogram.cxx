@@ -224,27 +224,13 @@ void CorrelationAllPairs(const GBCS& implant, const GBCS& decay, double dt){
   }
  
 
-if(decay.EventType() == 2) { // Decay
-  for(const auto& g : decay.fClover.fCloverHits) {
-    const int id = g.GetId() - 224;
-    if(id < 0 || id >= 64) continue;
-
-    const int clover = id / 4;
-    const double DT = g.GetTimestamp() - decay.fDSSD.fTimestamp;
-
-    GHistogramer::Get().Fill(
-      Form("%s/gamma_dt_clover_%02d", cut->GetName(), clover),1000, -500, 500, DT,
-                                                               1000, 0, 4000, g.GetEcal());
-  }
-}
-
   GHistogramer::Get().Fill(Form("%s/position",cut->GetName()), 40,0,40, decay.fDSSD.Xpos,
                                                                40,0,40, decay.fDSSD.Ypos);
  
 
 // Prompt Gamma Gate
  double DT2 = (decay.fClover.fTimestamp - decay.fDSSD.fTimestamp);
- if(DT2 < 50 && DT2 > -30) {
+ if(DT2 < 50 && DT2 > -50) {
 
    for(const auto& g : decay.fClover.fCloverHits) {
     double energy = g.GetEcal();

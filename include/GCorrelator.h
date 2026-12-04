@@ -39,7 +39,7 @@ class GCorrelator {
 
   double fBGWindow    = 1000.0;   // ms, backward
   double fDecayWindow = 3000.0;   // ms, forward
-  double fRadius      = 1.0;      // strips, on the centroid
+  double fRadius      = 2.0;      // strips, on the centroid
 
   long fImplantStored  = 0;
   long fImplantsErased  = 0;

@@ -92,19 +92,20 @@ void GCorrelator::CorrelateDecay(const GBCS& dec) {
     fCandidates.push_back({&imp, dt});
 
     DecayTimePlot(imp, dec, dt);
-    CorrelationAllPairs(imp, dec, dt);  // using this to see how many pairs am I throwing away
-  }
+    CorrelationAllPairs(imp, dec, dt);  
 
- if(fCandidates.size() != 1){
-  if(fCandidates.empty()) fEmpty++;
-  else                    fAmbiguous++;
-  return;
- }
+    }
 
- fAccepted++;
+ //if(fCandidates.size() != 1){
+ // if(fCandidates.empty()) fEmpty++;
+//else                    fAmbiguous++;
+ // return;
+ //}
 
- const GCorrPair& p = fCandidates.front();
- Correlation(*p.implant, dec, p.dt); // actual correlated pair that passed the check
+// fAccepted++;
+
+// const GCorrPair& p = fCandidates.front();
+// Correlation(*p.implant, dec, p.dt); // actual correlated pair that passed the check
 
 }
 
